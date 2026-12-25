@@ -1,20 +1,42 @@
-# Claude
+# Local assistant settings and working notes
+.claude/
+.codex/
+.cursor/
 CLAUDE.md
+AGENTS.md
+.env
+.env.*
+!.env.example
 
-# macOS
+/local-only/
+
+# Local photo sets. Keep only the published images in assets.
+/readme-samples/
+/samples/
+/sample-photos/
+/assets/*
+!/assets/icon.png
+!/assets/screenshot.png
+!/assets/review.png
+
+# macOS and Xcode
 .DS_Store
+._*
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.dSYM/
 
-# Python
+# Generated builds, downloads and icon sources
+/build/
+/dist/
+/icon.iconset/
+*.zip
+*.dmg
+
+# Local Python tools and previous builds
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Environment
-.env
 venv/
 .venv/
-
-# py2app
-build/
-dist/
-icon.iconset/

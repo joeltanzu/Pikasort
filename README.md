@@ -1,124 +1,57 @@
-<p align="center">
-  <img src="assets/icon.png" width="128" alt="Pikka icon" />
-</p>
+# Pikasort
 
-# Pikka
+**You choose the order. Pikasort takes care of the filenames.**
 
-> A minimal macOS photo-sorting app for visually ordering images and batch-renaming them in one clean pass.
+Pikasort is a free, open-source batch photo renamer for macOS. Drag your photos into the sequence you want and Pikasort gives them numbered filenames. Sort the folder by name (A–Z) and your photos appear in that same sequence.
 
-![version](https://img.shields.io/badge/version-1.0.0-00d4aa?style=flat-square)
-![platform](https://img.shields.io/badge/platform-macOS-lightgrey?style=flat-square)
-![python](https://img.shields.io/badge/python-3.9+-blue?style=flat-square)
-![ui](https://img.shields.io/badge/ui-PyQt6-f0a020?style=flat-square)
+The best opening shot for your holiday slideshow might be the last photo you took. Move it to the front, mix in photos from another camera and save a numbered set of copies. Your originals stay where they are.
 
----
+Pikasort runs locally on your Mac, with no uploads, accounts or subscriptions.
 
-![Pikka screenshot](assets/screenshot.png)
+**[Download Pikasort 2.0 for Mac](https://github.com/joeltanzu/Pikasort/releases/download/v2.0.0/Pikasort-2.0.0.zip)** · [Installation](#installation) · [User guide](docs/guide.md) · [All releases](https://github.com/joeltanzu/Pikasort/releases)
 
-## What it does
+![Six holiday photos in custom order. IMG_4203.png comes before IMG_4201.png and becomes Trip_001.png.](assets/screenshot.png)
 
-Pikka helps you take a messy folder of photos, see the images as a grid, place them in the order you actually want, and rename them with a clean numbered sequence.
+## How it works
 
-It is intentionally small and practical: load a folder, sort or drag the images into place, preview every rename, then commit the batch.
+1. **Open a folder** or select photos from the same folder. You can start by sorting by name or date taken.
+2. **Arrange your photos.** Drag one photo or a group, or use **Move to Position** to jump across a large folder. Press Space to preview a photo.
+3. **Choose a prefix and starting number.** Check the proposed filenames alongside the originals as you rearrange the photos.
+4. **Review and save.** Choose **Save copies** for a separate numbered set or **Rename in place** to change the files in the current folder.
 
-## Features
+The batch includes **all loaded photos**. Selecting thumbnails controls which photos move in the gallery.
 
-- Drag a folder onto the app or open one from the header
-- Thumbnail grid with live drag-to-reorder behavior
-- Sort by file name, date modified, EXIF date taken, or file size
-- Toggle ascending or descending sort order
-- Batch rename with a configurable prefix and sequential numbering
-- Confirmation dialog showing every old filename and new filename before changes are applied
-- Optional JPEG conversion for non-JPEG images
-- Optional deletion of originals after conversion
-- Folder watcher that warns when files change on disk while the app is open
-- Dark, focused interface designed around image review rather than file-browser clutter
+<details>
+<summary>See the filenames before confirming</summary>
 
-## Supported formats
+![Review showing each original filename, its new Trip number and the action to be performed](assets/review.png)
 
-| Format | Notes |
-|---|---|
-| JPG / JPEG | Supported directly |
-| PNG | Can be converted to JPEG |
-| HEIC | Can be converted to JPEG when Pillow supports the local codec path |
-| WEBP | Can be converted to JPEG |
-| TIFF / TIF | Can be converted to JPEG |
-| BMP | Can be converted to JPEG |
-| GIF | Can be converted to JPEG |
+</details>
 
-## Requirements
+You can also convert HEIC, PNG and other supported formats to JPEG while numbering your photos. Pikasort keeps converted originals by default. JPEG conversion is lossy, turns transparent areas white and may remove metadata.
 
-- macOS
-- Python 3.9+
-- [PyQt6](https://pypi.org/project/PyQt6/)
-- [Pillow](https://pypi.org/project/Pillow/)
-- [piexif](https://pypi.org/project/piexif/)
-- [watchdog](https://pypi.org/project/watchdog/)
+Keep a separate backup of important photos. You can undo the last eligible batch during the current session. The [user guide](docs/guide.md) explains undo limits, conversion, shortcuts and recovery.
 
-## Getting started
+## Installation
 
-```bash
-git clone https://github.com/joeltanzu/Pikka.git
-cd Pikka
+Pikasort requires **macOS 14 or later** on Apple silicon or Intel. Open the downloaded ZIP and move Pikasort to Applications.
 
-python3 -m pip install PyQt6 pillow piexif watchdog
-python3 pikka.py
-```
+Pikasort is ad hoc signed. It has no Apple Developer ID signature and Apple hasn’t notarised it, so macOS may block it on first launch. If that happens and you trust the download, go to **System Settings → Privacy & Security → Open Anyway**. See [Apple’s guidance](https://support.apple.com/en-us/102445).
 
-You can also launch Pikka with a folder already loaded:
+## Why I built Pikasort
 
-```bash
-python3 pikka.py /path/to/photos
-```
+I originally wrote Pikka in Python because I wanted an easier way to arrange my photos without renaming them one at a time. What began as a little passion project has since become Pikasort.
 
-## Workflow
+With the help of AI, I rebuilt the app in SwiftUI for version 2.0. I hope you find it as useful as I do.
 
-1. **Open a folder** by dropping it onto the window or using the folder button.
-2. **Sort the grid** by name, modified date, date taken, or size.
-3. **Drag images** into a custom order when the automatic sort is not enough.
-4. **Set a prefix** such as `photo_`, `trip_`, or `listing_`.
-5. **Choose conversion options** for non-JPEG files if you want a JPEG-only output set.
-6. **Review the rename preview** before committing the batch.
-7. **Rename** and let Pikka apply the sequence.
+Joel
 
-## Building the app bundle
+[Report a bug or suggest a feature](https://github.com/joeltanzu/Pikasort/issues)
 
-Pikka includes a py2app configuration:
+## For developers
 
-```bash
-python3 setup.py py2app
-open dist/Pikka.app
-```
-
-For a lightweight development bundle:
-
-```bash
-python3 setup.py py2app --alias
-```
-
-## macOS Gatekeeper
-
-The local app bundle is unsigned, so macOS may block it the first time you open it.
-
-Recommended path:
-
-1. Right-click `Pikka.app` in Finder.
-2. Choose **Open**.
-3. Confirm **Open** in the system dialog.
-
-Alternatively, remove the quarantine flag:
-
-```bash
-xattr -dr com.apple.quarantine dist/Pikka.app
-```
-
-## Built with
-
-- PyQt6 for the native desktop interface
-- Pillow and piexif for image handling and metadata-aware thumbnail work
-- watchdog for folder-change detection
-- py2app for macOS app bundling
+Open `Pikasort.xcodeproj` in Xcode. Run `./Tests/run.sh` for the tests and `./package.sh` to build a universal app, ZIP and SHA-256 checksum in `dist/`. The Xcode project is generated from `project.yml` using XcodeGen.
 
 ## License
 
-MIT. Small tool, sharp edge, use it well.
+[MIT](LICENSE)

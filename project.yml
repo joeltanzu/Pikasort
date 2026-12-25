@@ -1,0 +1,34 @@
+name: Pikasort
+options:
+  deploymentTarget:
+    macOS: "14.0"
+targets:
+  Pikasort:
+    type: application
+    platform: macOS
+    sources: [Pikasort, icon.icns]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.joeltanzu.pikka
+      SWIFT_VERSION: "5.0"
+      CODE_SIGN_IDENTITY: "-"
+      CODE_SIGN_STYLE: Manual
+      MARKETING_VERSION: 2.0.0
+      CURRENT_PROJECT_VERSION: 3
+      ENABLE_HARDENED_RUNTIME: YES
+    info:
+      path: Pikasort/Info.plist
+      properties:
+        CFBundleIconFile: icon.icns
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSHighResolutionCapable: true
+        NSPrincipalClass: NSApplication
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Folder
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.folder]
+          - CFBundleTypeName: Photos
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image]
