@@ -19,6 +19,7 @@ AGENTS.md
 /fixtures-local/
 /assets/*
 !/assets/icon.png
+!/assets/readme-icon.png
 !/assets/screenshot.png
 !/assets/review.png
 

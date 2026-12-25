@@ -1,6 +1,12 @@
-# Pikasort
+<p align="center">
+  <img src="assets/readme-icon.png" width="128" height="128" alt="">
+</p>
 
-**You choose the order. Pikasort takes care of the filenames.**
+<h1 align="center">Pikasort</h1>
+
+<p align="center">
+  <strong>You choose the order. Pikasort takes care of the filenames.</strong>
+</p>
 
 Pikasort is a free, open-source batch photo renamer for macOS.
 
