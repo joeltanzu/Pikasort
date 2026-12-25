@@ -2,9 +2,11 @@
 
 **You choose the order. Pikasort takes care of the filenames.**
 
-Pikasort is a free, open-source batch photo renamer for macOS. Drag your photos into the sequence you want and Pikasort gives them numbered filenames. Sort the folder by name (A–Z) and your photos appear in that same sequence.
+Pikasort is a free, open-source batch photo renamer for macOS.
 
-The best opening shot for your holiday slideshow might be the last photo you took. Move it to the front, mix in photos from another camera and save a numbered set of copies. Your originals stay where they are.
+The best opening shot for your holiday slideshow might be the last photo you took. You might want to put it first, then mix in photos from friends who were on the trip.
+
+Drag photos into place and Pikasort updates the proposed filenames as you go. You can share a numbered set of copies and keep your originals untouched. Anyone who sorts the copies by filename will see the photos in the order you chose.
 
 Pikasort runs locally on your Mac, with no uploads, accounts or subscriptions.
 
@@ -12,14 +14,16 @@ Pikasort runs locally on your Mac, with no uploads, accounts or subscriptions.
 
 ![Six holiday photos in custom order. IMG_4203.png comes before IMG_4201.png and becomes Trip_001.png.](assets/screenshot.png)
 
-## How it works
+## What you can do
 
-1. **Open a folder** or select photos from the same folder. You can start by sorting by name or date taken.
-2. **Arrange your photos.** Drag one photo or a group, or use **Move to Position** to jump across a large folder. Press Space to preview a photo.
-3. **Choose a prefix and starting number.** Check the proposed filenames alongside the originals as you rearrange the photos.
-4. **Review and save.** Choose **Save copies** for a separate numbered set or **Rename in place** to change the files in the current folder.
+Open a folder or select photos from the same folder. The batch includes **all loaded photos**. Selecting thumbnails controls which photos move in the gallery.
 
-The batch includes **all loaded photos**. Selecting thumbnails controls which photos move in the gallery.
+- **Choose a starting order.** Sort by filename, date taken, date modified or file size.
+- **Arrange photos visually.** Drag individual photos or groups, or use **Move to Position** to jump across a large folder. Press Space for a closer look.
+- **Preview filenames.** Choose a prefix, starting number and minimum number of digits. Compare each proposed name with the original before you confirm.
+- **Choose where to save.** Use **Save copies** to create a numbered set in another folder or **Rename in place** to change the existing files.
+- **Convert photos to JPEG.** Choose which formats to convert as you rename, including HEIC, PNG and WebP. Pikasort keeps the original files by default.
+- **Undo changes.** Undo or redo an arrangement before saving. After saving, you can use **Undo Last Batch** if the batch supports it and you’re still in the same session.
 
 <details>
 <summary>See the filenames before confirming</summary>
@@ -28,21 +32,21 @@ The batch includes **all loaded photos**. Selecting thumbnails controls which ph
 
 </details>
 
-You can also convert HEIC, PNG and other supported formats to JPEG while numbering your photos. Pikasort keeps converted originals by default. JPEG conversion is lossy, turns transparent areas white and may remove metadata.
-
-Keep a separate backup of important photos. You can undo the last eligible batch during the current session. The [user guide](docs/guide.md) explains undo limits, conversion, shortcuts and recovery.
+Keep a separate backup of important photos. JPEG conversion is lossy, turns transparent areas white and may remove metadata. The [user guide](docs/guide.md) explains undo limits, conversion, shortcuts and recovery.
 
 ## Installation
 
 Pikasort requires **macOS 14 or later** on Apple silicon or Intel. Open the downloaded ZIP and move Pikasort to Applications.
 
-Pikasort is ad hoc signed. It has no Apple Developer ID signature and Apple hasn’t notarised it, so macOS may block it on first launch. If that happens and you trust the download, go to **System Settings → Privacy & Security → Open Anyway**. See [Apple’s guidance](https://support.apple.com/en-us/102445).
+macOS may block Pikasort on first launch because it has no Apple Developer ID signature and Apple hasn’t notarised it. If that happens and you trust the download, go to **System Settings → Privacy & Security → Open Anyway**. See [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ## Why I built Pikasort
 
-I originally wrote Pikka in Python because I wanted an easier way to arrange my photos without renaming them one at a time. What began as a little passion project has since become Pikasort.
+I wanted to share my photos in the order I’d chosen without renaming each file by hand. So I wrote Pikka, a little Python app that did the job.
 
-With the help of AI, I rebuilt the app in SwiftUI for version 2.0. I hope you find it as useful as I do.
+For version 2.0, I rebuilt it as a native Mac app with the help of AI and renamed it Pikasort.
+
+I hope you find it as useful as I do.
 
 Joel
 
