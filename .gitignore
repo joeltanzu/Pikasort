@@ -14,10 +14,16 @@ AGENTS.md
 /readme-samples/
 /samples/
 /sample-photos/
+/photos/
+/test-photos/
+/fixtures-local/
 /assets/*
 !/assets/icon.png
 !/assets/screenshot.png
 !/assets/review.png
+
+# Pikasort recovery data
+.pikka-recovery/
 
 # macOS and Xcode
 .DS_Store
@@ -27,6 +33,14 @@ xcuserdata/
 *.xcuserstate
 *.xcarchive/
 *.dSYM/
+*.xcresult/
+*.xctest/
+*.xcuserdatad/
+
+# Swift build tooling
+.build/
+.swiftpm/xcode/xcuserdata/
+.swiftpm/configuration/
 
 # Generated builds, downloads and icon sources
 /build/
@@ -34,6 +48,21 @@ xcuserdata/
 /icon.iconset/
 *.zip
 *.dmg
+*.app/
+*.pkg
+
+# Local development files
+*.log
+*.tmp
+*.swp
+*~
+
+# Signing credentials and provisioning profiles
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+AuthKey_*.p8
 
 # Local Python tools and previous builds
 __pycache__/
